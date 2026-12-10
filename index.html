@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微笑纸纸 Smile Face Tissue - YI XIN MARKETING</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans SC & Fredoka for playful rounded vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                        display: ['"Fredoka"', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        smile: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            brand: '#FFD60A',
+                            dark: '#1E1B18',
+                        },
+                        shopee: '#EE4D2D',
+                        lazada: '#0F146D',
+                        lazadaPink: '#F51B6B',
+                        tiktok: '#000000'
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle polka dot background pattern matching brand identity */
+        .bg-smile-pattern {
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#FDE047 1.5px, transparent 1.5px), radial-gradient(#FDE047 1.5px, #FFFDF5 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom glassmorphism & shadow utilities */
+        .card-shadow {
+            box-shadow: 0 12px 32px -4px rgba(245, 158, 11, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+        }
+        .card-shadow:hover {
+            box-shadow: 0 20px 40px -6px rgba(245, 158, 11, 0.28), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-smile-pattern text-smile-dark antialiased selection:bg-yellow-300 selection:text-black">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-smile-dark text-yellow-300 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <strong>YI XIN MARKETING</strong> 官方直营店铺
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-yellow-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <!-- Exact Original Brand Smiley Logo -->
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-[#FFE600] rounded-2xl flex items-center justify-center border-2 border-smile-dark shadow-sm group-hover:scale-105 transition-transform overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Left Eye -->
+                        <ellipse cx="22" cy="40" rx="10" ry="14" fill="#000000"/>
+                        <circle cx="19" cy="43" r="4.8" fill="#FFFFFF"/>
+                        <!-- Right Eye -->
+                        <ellipse cx="78" cy="40" rx="10" ry="14" fill="#000000"/>
+                        <circle cx="75" cy="43" r="4.8" fill="#FFFFFF"/>
+                        <!-- Deep Smile Curve with Perpendicular End Ticks -->
+                        <path d="M 28 57 C 33 83, 67 83, 72 57" stroke="#000000" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                        <line x1="25" y1="59.5" x2="31.5" y2="55" stroke="#000000" stroke-width="4.2" stroke-linecap="round"/>
+                        <line x1="75" y1="59.5" x2="68.5" y2="55" stroke="#000000" stroke-width="4.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-lg sm:text-xl leading-none tracking-tight text-smile-dark">
+                        微笑纸纸
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-bold text-amber-600 tracking-wider mt-0.5">
+                        SMILE FACE TISSUE
+                    </div>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-sm text-gray-700">
+                <a href="#products" class="hover:text-amber-600 transition-colors">热销产品 Products</a>
+                <a href="#stores" class="hover:text-amber-600 transition-colors">官方下单渠道 Official Stores</a>
+            </nav>
+
+            <!-- Quick Order CTA -->
+            <a href="#stores" class="bg-smile-brand hover:bg-yellow-400 text-smile-dark font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-2.5 rounded-full border-2 border-smile-dark shadow-[0_3px_0_#1E1B18] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>立即下单 Order Now</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20">
+        <!-- Decorative Floating Elements -->
+        <div class="hidden sm:block absolute top-10 left-8 text-yellow-400 text-3xl animate-pulse">✦</div>
+        <div class="hidden sm:block absolute bottom-12 right-12 text-amber-400 text-4xl animate-bounce">♥</div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-yellow-300 via-smile-brand to-amber-300 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 md:p-12 border-2 border-smile-dark shadow-[0_8px_0_#1E1B18] relative overflow-hidden">
+                <!-- Background decorative waves -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/25 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-10 -top-10 w-60 h-60 bg-yellow-100/40 rounded-full blur-xl pointer-events-none"></div>
+
+                <div class="max-w-3xl mx-auto text-center space-y-5 relative z-10">
+                    <!-- Speech Bubble Tag -->
+                    <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border-2 border-smile-dark shadow-sm animate-wiggle">
+                        <span class="font-bold text-xs sm:text-sm text-smile-dark">今天您微笑了么？ Did you smile today?</span>
+                    </div>
+
+                    <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl text-smile-dark leading-tight tracking-tight">
+                        享好纸 · 用微笑<br>
+                        <span class="text-white drop-shadow-[0_2px_2px_rgba(30,27,24,0.8)]">微笑纸纸系列</span>
+                    </h1>
+
+                    <!-- Store Badge -->
+                    <div>
+                        <div class="inline-flex items-center gap-2.5 bg-smile-dark text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-md">
+                            <i class="fa-solid fa-store text-smile-brand"></i>
+                            <span>官方授权店铺：<span class="text-smile-brand tracking-wide">YI XIN MARKETING</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Direct Platform Order Buttons (Hero CTA Grid) -->
+                    <div class="pt-2">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-smile-dark/80 mb-3">
+                            👇 选择您习惯的平台直接下单 (DIRECT ORDER LINKS):
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+                            <!-- Shopee Button -->
+                            <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+                               class="group bg-[#EE4D2D] hover:bg-[#d63b1c] text-white rounded-2xl p-3.5 border-2 border-smile-dark shadow-[0_4px_0_#1E1B18] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2.5">
+                                <div class="w-8 h-8 bg-white text-[#EE4D2D] rounded-xl flex items-center justify-center font-black text-lg shrink-0 group-hover:scale-110 transition-transform">
+                                    S
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-extrabold text-sm leading-tight">Shopee 下单</div>
+                                    <div class="text-[10px] text-orange-100">点击前往店铺 →</div>
+                                </div>
+                            </a>
+
+                            <!-- TikTok Shop Button -->
+                            <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+                               class="group bg-black hover:bg-neutral-900 text-white rounded-2xl p-3.5 border-2 border-smile-dark shadow-[0_4px_0_#1E1B18] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2.5">
+                                <div class="w-8 h-8 bg-white text-black rounded-xl flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-extrabold text-sm leading-tight">TikTok Shop</div>
+                                    <div class="text-[10px] text-cyan-300">抖音商城直购 →</div>
+                                </div>
+                            </a>
+
+                            <!-- Lazada Button -->
+                            <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+                               class="group bg-gradient-to-r from-[#0F146D] to-[#F51B6B] hover:opacity-95 text-white rounded-2xl p-3.5 border-2 border-smile-dark shadow-[0_4px_0_#1E1B18] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2.5">
+                                <div class="w-8 h-8 bg-white text-[#F51B6B] rounded-xl flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-extrabold text-sm leading-tight">Lazada 下单</div>
+                                    <div class="text-[10px] text-pink-100">YI XIN 旗舰店 →</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="products" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <span class="inline-block bg-yellow-200 text-smile-dark font-bold text-xs px-3.5 py-1 rounded-full border border-smile-dark mb-3">
+                    🔥 明星爆款系列 BEST SELLERS
+                </span>
+                <h2 class="font-display font-black text-2xl sm:text-4xl text-smile-dark">
+                    微笑系列
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">
+                    三款超值规格任您挑选，点击任意商品下方按钮即可直达官方店铺下单！
+                </p>
+            </div>
+
+            <!-- 3 Product Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+                
+                <!-- PRODUCT 1: Hanging Facial Tissue (RM 5) -->
+                <article class="bg-white rounded-3xl border-2 border-smile-dark card-shadow transition-all duration-300 flex flex-col overflow-hidden group">
+                    <!-- Product Visual Area (Cute Kawaii Edition with Exact Original Brand Smiley) -->
+                    <div class="relative bg-gradient-to-b from-yellow-200 via-yellow-100 to-amber-50 p-6 pt-8 flex items-center justify-center border-b-2 border-smile-dark h-64 overflow-hidden">
+                        <!-- Spec Badges -->
+                        <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                            <span class="bg-white text-smile-dark text-xs font-extrabold px-2.5 py-1 rounded-full border-2 border-smile-dark shadow-[0_2px_0_#1E1B18]">3 PLY</span>
+                        </div>
+                        <!-- Price Badge -->
+                        <div class="absolute bottom-3 right-3 bg-smile-brand text-smile-dark px-4 py-2 rounded-2xl border-2 border-smile-dark shadow-[0_3px_0_#1E1B18] text-center z-10">
+                            <div class="font-display font-black text-xl leading-none">RM 5</div>
+                        </div>
+
+                        <!-- Cute Kawaii SVG Illustration of Hanging Tissue Pack -->
+                        <svg viewBox="0 0 200 220" class="w-44 h-48 group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 drop-shadow-md">
+                            <!-- Cute Sparkles & Hearts -->
+                            <path d="M162 35 L165 42 L172 45 L165 48 L162 55 L159 48 L152 45 L159 42 Z" fill="#FBBF24"/>
+                            <circle cx="152" cy="70" r="3" fill="#F59E0B" opacity="0.6"/>
+                            <path d="M36 145 C36 141 31 141 31 145 C31 149 36 152 36 152 C36 152 41 149 41 145 C41 141 36 141 36 145 Z" fill="#FB7185"/>
+                            <!-- Soft Ground Shadow -->
+                            <ellipse cx="100" cy="202" rx="44" ry="7" fill="#F59E0B" opacity="0.22"/>
+                            <!-- Top Hanging Tab -->
+                            <path d="M74 28 L100 8 L126 28 Z" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                            <circle cx="100" cy="18" r="4" fill="#FEF08A" stroke="#1E1B18" stroke-width="2.5"/>
+                            <!-- Cute Tissue Sheet Pulling Out from Bottom -->
+                            <path d="M84 190 Q92 203 100 196 Q108 203 116 190" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Main Yellow Pack -->
+                            <rect x="64" y="28" width="72" height="162" rx="18" fill="#FFE600" stroke="#1E1B18" stroke-width="3.5"/>
+                            <!-- Glossy Highlight -->
+                            <rect x="70" y="36" width="7" height="42" rx="3.5" fill="#FFFFFF" opacity="0.65"/>
+                            <!-- Exact Original Brand Smiley -->
+                            <ellipse cx="81" cy="79" rx="7" ry="10" fill="#000000"/>
+                            <circle cx="79" cy="81" r="3.4" fill="#FFFFFF"/>
+                            <ellipse cx="119" cy="79" rx="7" ry="10" fill="#000000"/>
+                            <circle cx="117" cy="81" r="3.4" fill="#FFFFFF"/>
+                            <path d="M 85 91 C 89 109, 111 109, 115 91" stroke="#000000" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                            <line x1="82.8" y1="92.8" x2="87.5" y2="89.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round"/>
+                            <line x1="117.2" y1="92.8" x2="112.5" y2="89.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-smile-dark leading-snug">
+                                微笑底部抽纸
+                            </h3>
+                            <p class="text-sm font-bold text-gray-500 mt-0.5 mb-4">
+                                Smile Face Tissue Gantung
+                            </p>
+                        </div>
+
+                        <!-- Direct Buy Links for Product 1 -->
+                        <div class="space-y-2 pt-3 border-t border-gray-100">
+                            <div class="text-[11px] font-bold text-gray-500 text-center">立即选择平台下单：</div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#EE4D2D] hover:bg-[#d63b1c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Shopee
+                                </a>
+                                <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-black hover:bg-neutral-800 text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    TikTok
+                                </a>
+                                <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#0F146D] hover:bg-[#19209c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Lazada
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCT 2: Smile Face Pull Tissue 10-Pack (RM 8) -->
+                <article class="bg-white rounded-3xl border-2 border-smile-dark card-shadow transition-all duration-300 flex flex-col overflow-hidden group">
+                    <!-- Product Visual Area (Cute Kawaii Edition with Exact Original Brand Smiley) -->
+                    <div class="relative bg-gradient-to-b from-yellow-200 via-yellow-100 to-amber-50 p-6 pt-8 flex items-center justify-center border-b-2 border-smile-dark h-64 overflow-hidden">
+                        <!-- Spec Badges -->
+                        <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                            <span class="bg-white text-smile-dark text-xs font-extrabold px-2.5 py-1 rounded-full border-2 border-smile-dark shadow-[0_2px_0_#1E1B18]">3 PLY</span>
+                        </div>
+                        <!-- Price Badge -->
+                        <div class="absolute bottom-3 right-3 bg-smile-brand text-smile-dark px-4 py-2 rounded-2xl border-2 border-smile-dark shadow-[0_3px_0_#1E1B18] text-center z-10">
+                            <div class="font-display font-black text-xl leading-none">RM 9</div>
+                        </div>
+
+                        <!-- Cute Kawaii SVG Illustration of 10-Pack Pull Tissue Bundle -->
+                        <svg viewBox="0 0 220 210" class="w-48 h-48 group-hover:scale-105 group-hover:rotate-1 transition-transform duration-300 drop-shadow-md">
+                            <!-- Cute Sparkles & Hearts -->
+                            <path d="M188 34 L191 40 L197 43 L191 46 L188 52 L185 46 L179 43 L185 40 Z" fill="#FBBF24"/>
+                            <path d="M30 142 C30 138 25 138 25 142 C25 146 30 149 30 149 C30 149 35 146 35 142 C35 138 30 138 30 142 Z" fill="#FB7185"/>
+                            <!-- Soft Ground Shadow -->
+                            <ellipse cx="110" cy="195" rx="68" ry="8" fill="#F59E0B" opacity="0.22"/>
+                            <!-- Cute Bag Handle -->
+                            <path d="M84 30 Q110 8 136 30" fill="none" stroke="#1E1B18" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Outer Clear Bag -->
+                            <rect x="46" y="28" width="128" height="156" rx="20" fill="#FFFFFF" fill-opacity="0.92" stroke="#1E1B18" stroke-width="3.5"/>
+                            <!-- 2 Columns x 4 Rows of Cute Mini Smile Packs -->
+                            <g stroke="#1E1B18" stroke-width="2.5">
+                                <rect x="54" y="36" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="114" y="36" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="54" y="72" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="114" y="72" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="54" y="108" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="114" y="108" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="54" y="144" width="52" height="32" rx="9" fill="#FFE600"/>
+                                <rect x="114" y="144" width="52" height="32" rx="9" fill="#FFE600"/>
+                            </g>
+                            <!-- Exact Original Brand Smileys on Packs -->
+                            <g>
+                                <!-- Row 1 Left -->
+                                <ellipse cx="70" cy="48" rx="3.5" ry="5" fill="#000000"/><circle cx="69" cy="49" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="90" cy="48" rx="3.5" ry="5" fill="#000000"/><circle cx="89" cy="49" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 72 54 C 74 63, 86 63, 88 54" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="70.8" y1="55" x2="73.4" y2="53.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="89.2" y1="55" x2="86.6" y2="53.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Row 1 Right -->
+                                <ellipse cx="130" cy="48" rx="3.5" ry="5" fill="#000000"/><circle cx="129" cy="49" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="150" cy="48" rx="3.5" ry="5" fill="#000000"/><circle cx="149" cy="49" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 132 54 C 134 63, 146 63, 148 54" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="130.8" y1="55" x2="133.4" y2="53.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="149.2" y1="55" x2="146.6" y2="53.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Row 2 Left -->
+                                <ellipse cx="70" cy="84" rx="3.5" ry="5" fill="#000000"/><circle cx="69" cy="85" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="90" cy="84" rx="3.5" ry="5" fill="#000000"/><circle cx="89" cy="85" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 72 90 C 74 99, 86 99, 88 90" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="70.8" y1="91" x2="73.4" y2="89.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="89.2" y1="91" x2="86.6" y2="89.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Row 2 Right -->
+                                <ellipse cx="130" cy="84" rx="3.5" ry="5" fill="#000000"/><circle cx="129" cy="85" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="150" cy="84" rx="3.5" ry="5" fill="#000000"/><circle cx="149" cy="85" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 132 90 C 134 99, 146 99, 148 90" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="130.8" y1="91" x2="133.4" y2="89.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="149.2" y1="91" x2="146.6" y2="89.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Row 3 Left -->
+                                <ellipse cx="70" cy="120" rx="3.5" ry="5" fill="#000000"/><circle cx="69" cy="121" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="90" cy="120" rx="3.5" ry="5" fill="#000000"/><circle cx="89" cy="121" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 72 126 C 74 135, 86 135, 88 126" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="70.8" y1="127" x2="73.4" y2="125.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="89.2" y1="127" x2="86.6" y2="125.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Row 3 Right -->
+                                <ellipse cx="130" cy="120" rx="3.5" ry="5" fill="#000000"/><circle cx="129" cy="121" r="1.7" fill="#FFFFFF"/>
+                                <ellipse cx="150" cy="120" rx="3.5" ry="5" fill="#000000"/><circle cx="149" cy="121" r="1.7" fill="#FFFFFF"/>
+                                <path d="M 132 126 C 134 135, 146 135, 148 126" stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="130.8" y1="127" x2="133.4" y2="125.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="149.2" y1="127" x2="146.6" y2="125.2" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-smile-dark leading-snug">
+                                微笑抽纸
+                            </h3>
+                            <p class="text-sm font-bold text-gray-500 mt-0.5 mb-4">
+                                Smile Face Pull Tissue
+                            </p>
+                        </div>
+
+                        <!-- Direct Buy Links for Product 2 -->
+                        <div class="space-y-2 pt-3 border-t border-gray-100">
+                            <div class="text-[11px] font-bold text-gray-500 text-center">立即选择平台下单：</div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#EE4D2D] hover:bg-[#d63b1c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Shopee
+                                </a>
+                                <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-black hover:bg-neutral-800 text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    TikTok
+                                </a>
+                                <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#0F146D] hover:bg-[#19209c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Lazada
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PRODUCT 3: Smile Face Toilet Roll 10-Pack (RM 13) -->
+                <article class="bg-white rounded-3xl border-2 border-smile-dark card-shadow transition-all duration-300 flex flex-col overflow-hidden group">
+                    <!-- Product Visual Area (Cute Kawaii Edition with Exact Original Brand Smiley) -->
+                    <div class="relative bg-gradient-to-b from-yellow-200 via-yellow-100 to-amber-50 p-6 pt-8 flex items-center justify-center border-b-2 border-smile-dark h-64 overflow-hidden">
+                        <!-- Spec Badges -->
+                        <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                            <span class="bg-white text-smile-dark text-xs font-extrabold px-2.5 py-1 rounded-full border-2 border-smile-dark shadow-[0_2px_0_#1E1B18]">4 PLY</span>
+                        </div>
+                        <!-- Price Badge -->
+                        <div class="absolute bottom-3 right-3 bg-smile-brand text-smile-dark px-4 py-2 rounded-2xl border-2 border-smile-dark shadow-[0_3px_0_#1E1B18] text-center z-10">
+                            <div class="font-display font-black text-xl leading-none">RM 13</div>
+                        </div>
+
+                        <!-- Cute Kawaii SVG Illustration of Stacked Smile Toilet Rolls -->
+                        <svg viewBox="0 0 220 200" class="w-48 h-44 group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-300 drop-shadow-md">
+                            <!-- Cute Sparkles & Hearts -->
+                            <path d="M182 32 L185 38 L191 41 L185 44 L182 50 L179 44 L173 41 L179 38 Z" fill="#FBBF24"/>
+                            <path d="M26 140 C26 136 21 136 21 140 C21 144 26 147 26 147 C26 147 31 144 31 140 C31 136 26 136 26 140 Z" fill="#FB7185"/>
+                            <!-- Soft Ground Shadow -->
+                            <ellipse cx="110" cy="184" rx="76" ry="8" fill="#F59E0B" opacity="0.22"/>
+                            <!-- Top Roll -->
+                            <g transform="translate(74, 24)">
+                                <path d="M0 14 L0 68 C0 77 72 77 72 68 L72 14 Z" fill="#FFE600" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                                <rect x="6" y="22" width="5" height="24" rx="2.5" fill="#FFFFFF" opacity="0.6"/>
+                                <ellipse cx="36" cy="14" rx="36" ry="12" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5"/>
+                                <ellipse cx="36" cy="14" rx="11" ry="4" fill="#D1D5DB" stroke="#1E1B18" stroke-width="2.5"/>
+                                <!-- Exact Original Brand Smiley -->
+                                <ellipse cx="20" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="18.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <ellipse cx="52" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="50.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <path d="M 24 49 C 27 63, 45 63, 48 49" stroke="#000000" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                                <line x1="22.2" y1="50.5" x2="26" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                                <line x1="49.8" y1="50.5" x2="46" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- Bottom Left Roll -->
+                            <g transform="translate(34, 96)">
+                                <path d="M0 14 L0 68 C0 77 72 77 72 68 L72 14 Z" fill="#FFE600" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                                <rect x="6" y="22" width="5" height="24" rx="2.5" fill="#FFFFFF" opacity="0.6"/>
+                                <ellipse cx="36" cy="14" rx="36" ry="12" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5"/>
+                                <ellipse cx="36" cy="14" rx="11" ry="4" fill="#D1D5DB" stroke="#1E1B18" stroke-width="2.5"/>
+                                <!-- Exact Original Brand Smiley -->
+                                <ellipse cx="20" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="18.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <ellipse cx="52" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="50.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <path d="M 24 49 C 27 63, 45 63, 48 49" stroke="#000000" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                                <line x1="22.2" y1="50.5" x2="26" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                                <line x1="49.8" y1="50.5" x2="46" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                            </g>
+                            <!-- Bottom Right Roll -->
+                            <g transform="translate(114, 96)">
+                                <path d="M0 14 L0 68 C0 77 72 77 72 68 L72 14 Z" fill="#FFE600" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
+                                <rect x="6" y="22" width="5" height="24" rx="2.5" fill="#FFFFFF" opacity="0.6"/>
+                                <ellipse cx="36" cy="14" rx="36" ry="12" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5"/>
+                                <ellipse cx="36" cy="14" rx="11" ry="4" fill="#D1D5DB" stroke="#1E1B18" stroke-width="2.5"/>
+                                <!-- Exact Original Brand Smiley -->
+                                <ellipse cx="20" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="18.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <ellipse cx="52" cy="40" rx="5.2" ry="7.5" fill="#000000"/><circle cx="50.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+                                <path d="M 24 49 C 27 63, 45 63, 48 49" stroke="#000000" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                                <line x1="22.2" y1="50.5" x2="26" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                                <line x1="49.8" y1="50.5" x2="46" y2="47.8" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-smile-dark leading-snug">
+                                微笑卷纸
+                            </h3>
+                            <p class="text-sm font-bold text-gray-500 mt-0.5 mb-4">
+                                Smile Face Toilet Roll
+                            </p>
+                        </div>
+
+                        <!-- Direct Buy Links for Product 3 -->
+                        <div class="space-y-2 pt-3 border-t border-gray-100">
+                            <div class="text-[11px] font-bold text-gray-500 text-center">立即选择平台下单：</div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#EE4D2D] hover:bg-[#d63b1c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Shopee
+                                </a>
+                                <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-black hover:bg-neutral-800 text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    TikTok
+                                </a>
+                                <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#0F146D] hover:bg-[#19209c] text-white text-xs font-bold py-2.5 px-2 rounded-xl text-center transition-colors shadow-sm">
+                                    Lazada
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Store Direct Connection Hub -->
+    <section id="stores" class="py-14 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 md:p-12 border-2 border-smile-dark shadow-[0_10px_0_#1E1B18] text-center">
+                <div class="inline-flex items-center gap-2 bg-smile-brand px-4 py-1.5 rounded-full border-2 border-smile-dark font-extrabold text-xs sm:text-sm mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>官方正品保障 · 极速发货</span>
+                </div>
+
+                <h2 class="font-display font-black text-2xl sm:text-4xl text-smile-dark mb-2">
+                    一键直达 YI XIN MARKETING 官方店铺
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                    支持 Shopee、TikTok Shop 与 Lazada 三大官方平台下单，领券更优惠，全马快速配送到家！
+                </p>
+
+                <!-- 3 Large Direct Store Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Shopee Card -->
+                    <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+                       class="group bg-[#FFF5F3] hover:bg-[#EE4D2D] border-2 border-[#EE4D2D] rounded-3xl p-6 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-[#EE4D2D] group-hover:bg-white text-white group-hover:text-[#EE4D2D] rounded-2xl flex items-center justify-center text-3xl font-black mb-4 transition-colors shadow-md">
+                            S
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-gray-900 group-hover:text-white transition-colors">
+                            Shopee 官方店
+                        </h3>
+                        <p class="text-xs text-gray-500 group-hover:text-white/90 mt-1 mb-4">
+                            免运费券 / 店铺优惠券立减
+                        </p>
+                        <span class="mt-auto inline-flex items-center gap-1.5 bg-[#EE4D2D] group-hover:bg-white text-white group-hover:text-[#EE4D2D] font-bold text-xs px-5 py-2.5 rounded-full transition-colors">
+                            <span>立即前往 Shopee</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+                    <!-- TikTok Shop Card -->
+                    <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+                       class="group bg-neutral-100 hover:bg-black border-2 border-black rounded-3xl p-6 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-black group-hover:bg-white text-white group-hover:text-black rounded-2xl flex items-center justify-center text-3xl mb-4 transition-colors shadow-md">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-gray-900 group-hover:text-white transition-colors">
+                            TikTok Shop
+                        </h3>
+                        <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-1 mb-4">
+                            短视频/直播间专属福利价
+                        </p>
+                        <span class="mt-auto inline-flex items-center gap-1.5 bg-black group-hover:bg-smile-brand text-white group-hover:text-black font-bold text-xs px-5 py-2.5 rounded-full transition-colors">
+                            <span>立即前往 TikTok</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lazada Card -->
+                    <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+                       class="group bg-indigo-50/70 hover:bg-gradient-to-br hover:from-[#0F146D] hover:to-[#F51B6B] border-2 border-[#0F146D] rounded-3xl p-6 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-xl hover:-translate-y-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-[#0F146D] to-[#F51B6B] group-hover:bg-none group-hover:bg-white text-white group-hover:text-[#F51B6B] rounded-2xl flex items-center justify-center text-3xl mb-4 transition-colors shadow-md">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-gray-900 group-hover:text-white transition-colors">
+                            Lazada 旗舰店
+                        </h3>
+                        <p class="text-xs text-gray-500 group-hover:text-white/90 mt-1 mb-4">
+                            YI XIN MARKETING 官方直营
+                        </p>
+                        <span class="mt-auto inline-flex items-center gap-1.5 bg-[#0F146D] group-hover:bg-white text-white group-hover:text-[#0F146D] font-bold text-xs px-5 py-2.5 rounded-full transition-colors">
+                            <span>立即前往 Lazada</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Copy Link Utility Bar for Sharing -->
+                <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-gray-600">
+                    <span class="font-bold">分享店铺链接给亲友一起拼单：</span>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="copyStoreLink('https://s.shopee.com.my/3g5tdqL2fK', 'Shopee')" 
+                                class="bg-gray-100 hover:bg-yellow-200 text-gray-800 font-semibold px-3 py-1.5 rounded-lg border border-gray-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> 复制 Shopee 链接
+                        </button>
+                        <button onclick="copyStoreLink('https://vt.tiktok.com/ZSGRtYSe4/', 'TikTok Shop')" 
+                                class="bg-gray-100 hover:bg-yellow-200 text-gray-800 font-semibold px-3 py-1.5 rounded-lg border border-gray-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> 复制 TikTok 链接
+                        </button>
+                        <button onclick="copyStoreLink('https://www.lazada.com.my/shop/yi-xin-marketing/', 'Lazada')" 
+                                class="bg-gray-100 hover:bg-yellow-200 text-gray-800 font-semibold px-3 py-1.5 rounded-lg border border-gray-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> 复制 Lazada 链接
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-smile-dark text-white pt-10 pb-24 sm:pb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 bg-smile-brand text-smile-dark px-4 py-1.5 rounded-full font-display font-black text-sm">
+                <span>YI XIN MARKETING</span>
+            </div>
+            <p class="text-yellow-300 font-bold text-lg">
+                享好纸 · 用微笑 | 今天您微笑了么？
+            </p>
+            <p class="text-gray-400 text-xs max-w-md mx-auto">
+                微笑纸纸 Smile Face Tissue · 厂家直发 · 品质保证 · 温暖每一天
+            </p>
+            <div class="text-gray-500 text-[11px] pt-4 border-t border-gray-800">
+                &copy; 2026 YI XIN MARKETING. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Quick-Order Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t-2 border-smile-dark px-3 py-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.1)]">
+        <div class="grid grid-cols-3 gap-2">
+            <a href="https://s.shopee.com.my/3g5tdqL2fK" target="_blank" rel="noopener noreferrer"
+               class="bg-[#EE4D2D] text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                <span class="font-black">S</span> Shopee
+            </a>
+            <a href="https://vt.tiktok.com/ZSGRtYSe4/" target="_blank" rel="noopener noreferrer"
+               class="bg-black text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                <i class="fa-brands fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://www.lazada.com.my/shop/yi-xin-marketing/" target="_blank" rel="noopener noreferrer"
+               class="bg-gradient-to-r from-[#0F146D] to-[#F51B6B] text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                <i class="fa-solid fa-heart"></i> Lazada
+            </a>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-smile-dark text-yellow-300 px-5 py-3 rounded-2xl border-2 border-yellow-300 shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-message">链接已复制！</span>
+    </div>
+
+    <script>
+        /**
+         * Copies a store URL to the user's clipboard using a fallback textarea
+         * and triggers a non-intrusive toast notification.
+         */
+        function copyStoreLink(url, platformName) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已复制 ${platformName} 店铺链接！快去分享吧`);
+            } catch (err) {
+                showToast(`请手动复制链接：${url}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+```
